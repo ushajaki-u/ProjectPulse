@@ -39,7 +39,7 @@ This is an initial perspective, not yet a validated statement about all project 
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ushajaki-u/ProjectPulse/main/images/complexity-infographic.jpg"
+  <img src="https://raw.githubusercontent.com/ushajaki-u/ProjectPulse/main/images/complexity-infographic.png"
        alt="Project Pulse — Current User Journey"
        width="85%">
 </p>
