@@ -56,6 +56,12 @@ This is an initial perspective, not yet a validated statement about all project 
 | **Triggers** | New requirements, scope changes, revised dates, emerging blockers and changes in delivery commitments. | Weekly or periodic reviews, leadership meetings, escalation discussions and milestone reviews. | Continuous changes in project execution, schedules, requirements and milestones. |
 | **Pain** | Changes across requirements, schedules and milestones create repeated reconciliation work. Information can become inconsistent or outdated across sources. Identifying the actual delivery position requires significant manual effort and depends on timely updates from multiple people. | Preparing PowerPoint reports is time-consuming and repetitive. The project manager must manually consolidate, interpret and validate information before communicating status. | The reporting cycle never really ends. By the time a presentation is prepared, underlying information may already have changed. Maintaining an accurate view becomes a continuous manual exercise. |
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ushajaki-u/ProjectPulse/main/images/ProjectIntelligenceUserJourney.png.png"
+       alt="Project Pulse — Current User Journey"
+       width="85%">
+</p>
+
 ### 1.3 Key problem insight — initial hypothesis
 
 The challenge is not necessarily the absence of project information. It is the effort required to continuously bring fragmented, changing information together to understand and communicate the actual delivery position across multiple projects.
