@@ -1,8 +1,6 @@
-# Real configs — copy from the *.example.json templates. These hold your project
-# scope and env-var names (no secrets), but stay local so the repo ships clean.
-config_query.json
-config_analysis.json
-config_reporting.json
+# Credentials live in environment variables, so config_query.json,
+# config_analysis.json, and config_reporting.json hold no secrets and are
+# committed directly (no .example templates to keep in sync).
 
 # Legacy single-file config that used to hold credentials — never commit.
 config.json

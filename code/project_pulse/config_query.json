@@ -1,0 +1,49 @@
+{
+  "jira": {
+    "env_vars": {
+      "base_url": "UMICH_JIRA_BASE_URL",
+      "email": "UMICH_JIRA_EMAIL",
+      "api_token": "UMICH_JIRA_API_TOKEN"
+    },
+    "note": "Credentials are read from the environment variables named in env_vars (never stored here). If env_vars is omitted, defaults are JIRA_BASE_URL / JIRA_EMAIL / JIRA_API_TOKEN. Never put a real token in this file."
+  },
+  "scope": {
+    "confirm_before_query": true,
+    "project_key": "PROJ",
+    "labels": {
+      "enabled": true,
+      "values": [
+        "2026_Q4",
+        "2027_Q1",
+        "2027_Q2"
+      ]
+    },
+    "teams": {
+      "enabled": false,
+      "field": "Team",
+      "values": []
+    },
+    "components": {
+      "enabled": false,
+      "values": []
+    },
+    "additional_jql": ""
+  },
+  "query": {
+    "max_results": 100,
+    "max_depth": 4
+  },
+  "fields": [
+    "summary",
+    "status",
+    "assignee",
+    "components",
+    "startdate",
+    "duedate",
+    "issuetype",
+    "parent"
+  ],
+  "output": {
+    "snapshot_file": "output/data/jira_scope_snapshot.json"
+  }
+}

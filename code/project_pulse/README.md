@@ -41,13 +41,9 @@ The analysis computes bottom-up delivery dates, classifies each item's schedule 
    ```json
    "jira": { "env_vars": { "base_url": "MY_JIRA_URL", "email": "MY_JIRA_EMAIL", "api_token": "MY_JIRA_TOKEN" } }
    ```
-3. **Create your configs** from the templates (the real ones are gitignored):
-   ```
-   copy config_query.example.json      config_query.json
-   copy config_analysis.example.json   config_analysis.json
-   copy config_reporting.example.json  config_reporting.json
-   ```
-   Then edit `config_query.json` (project key + labels), `config_analysis.json`
+3. **Edit the configs** — credentials live in environment variables, so the
+   three config files hold no secrets and ship with the repo. Edit them in place:
+   `config_query.json` (project key + labels), `config_analysis.json`
    (delivery date, thresholds, team locations/holidays), and `config_reporting.json` (reporting level).
 
 ## Run

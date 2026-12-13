@@ -1,16 +1,12 @@
 {
-  "input": {
-    "analysis_file": "output/data/project_analysis.json"
-  },
+  "input": {"analysis_file": "output/data/project_analysis.json"},
   "reporting_structure": {
     "selected_level": 1,
     "levels": {
       "1": {"name": "Executive", "audience": "VP, SVP, C-suite", "maximum_slides": 2, "maximum_attention_items": 8},
       "2": {"name": "Program Management", "audience": "Program manager managing multiple domains", "maximum_slides": 3, "maximum_attention_items": 8},
-      "3": {"name": "Domain Delivery", "audience": "Individual domain owner", "maximum_slides": 3, "maximum_attention_items": 8, "domain_filter": {"enabled": false, "field": "components", "value": ""}}
+      "3": {"name": "Domain Delivery", "audience": "Individual domain owner", "maximum_slides": 3, "maximum_attention_items": 8, "domain_filter": {"enabled": true, "field": "components", "value": "MLOps"}}
     }
   },
-  "output": {
-    "pptx_file": "output/reports/project_forecast.pptx"
-  }
+  "output": {"pptx_file": "output/reports/project_forecast.pptx"}
 }

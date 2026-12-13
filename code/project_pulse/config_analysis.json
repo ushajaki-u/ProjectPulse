@@ -1,0 +1,87 @@
+{
+  "input": {
+    "snapshot_file": "output/data/jira_scope_snapshot.json"
+  },
+  "project": {
+    "delivery_date": "2027-06-30"
+  },
+  "forecasting": {
+    "max_depth": 4,
+    "excluded_statuses": [
+      "Done",
+      "Deprecated"
+    ],
+    "orange_threshold_days": 7,
+    "red_threshold_days": 14,
+    "minimum_due_date_coverage_percent": 70
+  },
+  "epic_health_check": {
+    "enabled": true,
+    "blocked_statuses": [
+      "Blocked"
+    ],
+    "backlog_statuses": [
+      "Backlog"
+    ],
+    "backlog_release_warning_days": 14
+  },
+  "holiday_warnings": {
+    "enabled": true,
+    "warning_days": 45
+  },
+  "locations": {
+    "US": {
+      "name": "United States",
+      "holidays": [
+        {
+          "name": "Thanksgiving Day",
+          "date": "2026-11-26"
+        },
+        {
+          "name": "Day after Thanksgiving",
+          "date": "2026-11-27"
+        },
+        {
+          "name": "Christmas Day",
+          "date": "2026-12-25"
+        }
+      ]
+    },
+    "INDIA": {
+      "name": "India",
+      "holidays": [
+        {
+          "name": "Guru Nanak Jayanti (approx)",
+          "date": "2026-11-24"
+        },
+        {
+          "name": "Christmas",
+          "date": "2026-12-25"
+        }
+      ]
+    },
+    "CHINA": {
+      "name": "China",
+      "holidays": [
+        {
+          "name": "Winter Solstice / Dongzhi (approx)",
+          "date": "2026-12-21"
+        },
+        {
+          "name": "Christmas (observed, offices)",
+          "date": "2026-12-25"
+        }
+      ]
+    }
+  },
+  "team_locations": {
+    "EnggTeam_DevTeam": "INDIA",
+    "UX": "INDIA",
+    "Systems": "US",
+    "QATeam": "CHINA"
+  },
+  "output": {
+    "analysis_file": "output/data/project_analysis.json",
+    "excel_file": "output/data/project_forecast_report.xlsx"
+  }
+}

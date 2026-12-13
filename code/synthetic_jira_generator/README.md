@@ -29,11 +29,12 @@ Jira test project.
 
 ### How to Run
 
-1. **Configure** — copy `synthetic_project_config.example.json` to
-   `synthetic_project_config.json` and edit teams, quarters, ticket counts,
-   and status mix. To load into Jira, fill in `base_url`, `email`,
-   `api_token`, and `project_key`, then set `output.load_to_jira: true`.
-   For an Excel-only dry run, leave `load_to_jira: false`.
+1. **Configure** — edit `synthetic_project_config.json` (teams, quarters,
+   ticket counts, status mix). Jira credentials come from environment variables
+   (`JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` — override the names via
+   `jira.env_vars`), never from the config file. To load into Jira, set those
+   env vars and `output.load_to_jira: true`. For an Excel-only dry run, leave
+   `load_to_jira: false` — no credentials needed.
 2. **Run** — the script reads the config next to it, no arguments:
 
    ```bash
@@ -56,10 +57,10 @@ Jira test project.
 - `jira_created_items.json` — map of synthetic ID → created Jira key.
 - `jira_failed_items.json` — any items that failed, with the reason.
 
-> **Security:** `synthetic_project_config.json` holds a real Jira API token and
-> is **git-ignored** — never commit it. The committed template is
-> `synthetic_project_config.example.json`, which must carry a placeholder token
-> (`PASTE_API_TOKEN`), not a real key.
+> **Security:** Jira credentials (base URL, email, API token) come only from
+> environment variables, never from `synthetic_project_config.json`. The config
+> holds no secrets, so it ships with the repo — there is no separate template to
+> keep in sync.
 
 ### Why It Matters
 
