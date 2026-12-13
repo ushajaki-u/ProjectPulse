@@ -1,0 +1,159 @@
+{
+  "project": {
+    "name": "Integrated Delivery Plan",
+    "subtitle": "Cross-Team Delivery Roadmap",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "outputs": [
+      "swimlane",
+      "gantt",
+      "excel_grouped_plan"
+    ],
+    "pptx_file": "project_swimlane.pptx",
+    "xlsx_file": "project_plan.xlsx",
+    "timeline": {
+      "division": "quarterly"
+    },
+    "project_milestones": [
+      {
+        "id": "PM-01",
+        "name": "Production Launch",
+        "date": "2027-06-18",
+        "color": "green",
+        "shape": "diamond",
+        "depends_on": [
+          "QA-02"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "name": "Data Team",
+        "swimlane": {
+          "name": "Data Engineering",
+          "color": "#DCEAF7",
+          "tasks": [
+            {
+              "id": "DATA-01",
+              "name": "Prepare Dataset",
+              "start_date": "2027-01-10",
+              "end_date": "2027-02-15",
+              "color": "blue",
+              "depends_on": [],
+              "percent_complete": 50
+            },
+            {
+              "id": "DATA-02",
+              "name": "Migrate Data",
+              "start_date": "2027-02-16",
+              "end_date": "2027-03-31",
+              "color": "teal",
+              "depends_on": [
+                "DATA-01"
+              ],
+              "percent_complete": 25
+            }
+          ],
+          "milestones": [
+            {
+              "id": "DATA-M1",
+              "name": "Data Ready",
+              "date": "2027-03-31",
+              "color": "green",
+              "shape": "star",
+              "depends_on": [
+                "DATA-02"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Platform Team",
+        "swimlane": {
+          "name": "Platform",
+          "color": "#E2F0D9",
+          "tasks": [
+            {
+              "id": "PLAT-01",
+              "name": "API Integration",
+              "start_date": "2027-03-01",
+              "end_date": "2027-04-15",
+              "color": "purple",
+              "depends_on": [
+                "DATA-M1"
+              ],
+              "percent_complete": 50
+            },
+            {
+              "id": "PLAT-02",
+              "name": "Environment Readiness",
+              "start_date": "2027-04-01",
+              "end_date": "2027-04-30",
+              "color": "orange",
+              "depends_on": [],
+              "percent_complete": 25
+            }
+          ],
+          "milestones": [
+            {
+              "id": "PLAT-M1",
+              "name": "Platform Ready",
+              "date": "2027-04-30",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "PLAT-01",
+                "PLAT-02"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "QA Team",
+        "swimlane": {
+          "name": "Quality Engineering",
+          "color": "#FCE4D6",
+          "tasks": [
+            {
+              "id": "QA-01",
+              "name": "Test Planning",
+              "start_date": "2027-03-15",
+              "end_date": "2027-04-15",
+              "color": "blue",
+              "depends_on": [
+                "DATA-M1"
+              ],
+              "percent_complete": 50
+            },
+            {
+              "id": "QA-02",
+              "name": "System Validation",
+              "start_date": "2027-04-01",
+              "end_date": "2027-06-30",
+              "color": "red",
+              "depends_on": [
+                "PLAT-M1",
+                "QA-01"
+              ],
+              "percent_complete": 25
+            }
+          ],
+          "milestones": [
+            {
+              "id": "QA-M1",
+              "name": "Validation Complete",
+              "date": "2027-06-10",
+              "color": "green",
+              "shape": "triangle",
+              "depends_on": [
+                "QA-02"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

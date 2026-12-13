@@ -1,0 +1,23 @@
+digraph TestingTraceability {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.25", nodesep="0.42", ranksep="0.65", splines=ortho, fontname="Arial", label="DELIVERY PLAN GENERATOR — TESTING & TRACEABILITY FLOW", labelloc=t, fontsize=20, fontcolor="#20364B"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.16,0.10", color="#7C91A3", fillcolor="#F4F7FA", fontcolor="#24394B"];
+  edge [fontname="Arial", fontsize=9, color="#536779", arrowsize=0.8];
+  req [label="Requirements\nREQ-001 … REQ-017\nrequirements.xlsx", fillcolor="#EAF2FB", color="#4776A8"];
+  tc [label="Test Cases\nTC-001 … TC-012\nrequirements.xlsx", fillcolor="#EAF2FB", color="#4776A8"];
+  trace [label="Traceability matrix\nRequirement ID → mapped Test ID\nCoverage status", fillcolor="#E3F3EE", color="#3D927B"];
+  fixtures [label="JSON fixtures\nvalid_*.json\ninvalid_*.json", fillcolor="#FFF3DF", color="#C18B36"];
+  suite [label="test/test_suite.py\n11 unittest methods\nDomain · validation · rendering\nExcel / PowerPoint inspection", fillcolor="#F2ECFA", color="#8060A8"];
+  runner [label="acreatetestsuteo.py\nDiscovers and runs test_*.py\nRecords timestamp / output / return code", fillcolor="#EAF2FB", color="#4776A8"];
+  record [shape=note, label="test/test_suite_record.txt\nExecution history", fillcolor="#F8F5FC", color="#8060A8"];
+  artifacts [label="Generated artifacts\nPPTX reopened via python-pptx\nXLSX reopened via openpyxl\nGeometry / labels / cells inspected", fillcolor="#E3F3EE", color="#3D927B"];
+  manual [label="Manual review remains\nVisual layout across dense plans\nLong labels / connector collisions\nREQ-012 documentation inspection", fillcolor="#FCEDEA", color="#B95B4B"];
+  req -> tc [label="defines verification"];
+  req -> trace;
+  tc -> trace;
+  fixtures -> suite [label="input scenarios"];
+  trace -> suite [label="coverage mapping"];
+  suite -> runner [label="test discovery"];
+  runner -> record;
+  runner -> artifacts [label="integration assertions"];
+  artifacts -> manual [style=dashed, label="not all visual quality is automated"];
+}

@@ -1,0 +1,31 @@
+digraph SystemArchitecture {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.30", nodesep="0.45", ranksep="0.65", splines=polyline, fontname="Arial", label="DELIVERY PLAN GENERATOR — MODULAR SYSTEM ARCHITECTURE", labelloc=t, fontsize=20, fontcolor="#20364B"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.18,0.12", color="#7890A4", fillcolor="#F3F6F8", fontcolor="#20364B"];
+  edge [fontname="Arial", fontsize=9, color="#536779", arrowsize=0.8];
+
+  json [label="config.json\nStructured project input", fillcolor="#FFF8E8", color="#D9B66D"];
+  loader [label="dpg/config_loader.py\n\nload_project()\nReads JSON and constructs objects", fillcolor="#EAF0F5"];
+  validation [label="dpg/validation.py\n\nValidates dates, colors, IDs,\ndependencies and supported values", fillcolor="#F7E9CB", color="#B27A26"];
+  models [label="dpg/models.py\n\nProject · Team · Swimlane\nTask · Milestone · TimelineSettings\nValidated domain model", fillcolor="#DDF2EC", color="#2C8A75"];
+  app [label="dpg/application.py\n\ngenerate()\nSelects and coordinates outputs", fillcolor="#EAF0F5"];
+  ppt [label="dpg/renderers/powerpoint.py\n\nEditable PowerPoint renderer", fillcolor="#E8F0FA", color="#4472C4"];
+  excel [label="dpg/renderers/excel.py\n\nExcel Gantt and grouped-plan renderer", fillcolor="#E8F0FA", color="#4472C4"];
+  pptout [label=".pptx\nPowerPoint roadmap", fillcolor="#FFF8E8", color="#D9B66D"];
+  xlsout [label=".xlsx\nGantt / Grouped Plan", fillcolor="#FFF8E8", color="#D9B66D"];
+
+  cli [label="delivery_plan_generator.py\nCompatibility entry point\n\ndpg/cli.py\nCommand-line interface", fillcolor="#F3F6F8"];
+  timeline [label="dpg/timeline.py\nShared date-bucket calculations", fillcolor="#F3F6F8"];
+  formatting [label="dpg/formatting.py\nShared color helpers", fillcolor="#F3F6F8"];
+
+  json -> loader -> validation -> models -> app;
+  cli -> app [label="invokes"];
+  app -> ppt [label="if swimlane selected"];
+  app -> excel [label="if Excel output selected"];
+  ppt -> pptout;
+  excel -> xlsout;
+  timeline -> ppt [style=dashed, color="#8296A8"];
+  timeline -> excel [style=dashed, color="#8296A8"];
+  formatting -> ppt [style=dashed, color="#8296A8"];
+  note [shape=note, style="filled", fillcolor="#F8F9FA", color="#AAB6C2", fontname="Arial", fontsize=10, label="Separation of concerns:\nThe domain model has no PPTX/XLSX dependencies.\nThe same Project model feeds each selected renderer.\nNo AI or automatic scheduling is involved."];
+  note -> models [style=dashed, arrowhead=none, color="#AAB6C2"];
+}

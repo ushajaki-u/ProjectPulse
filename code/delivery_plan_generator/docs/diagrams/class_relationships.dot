@@ -1,0 +1,26 @@
+digraph ClassRelationships {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.28", nodesep="0.55", ranksep="0.68", splines=polyline, fontname="Arial", label="DELIVERY PLAN GENERATOR — DOMAIN CLASS DIAGRAM", labelloc=t, fontsize=20, fontcolor="#20364B"];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#536779", arrowsize=0.8];
+
+  Project [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#315A78"><TR><TD BGCOLOR="#244A68"><FONT COLOR="white"><B>Project</B></FONT></TD></TR><TR><TD ALIGN="LEFT">name, subtitle</TD></TR><TR><TD ALIGN="LEFT">start_date, end_date</TD></TR><TR><TD ALIGN="LEFT">timeline: TimelineSettings</TD></TR><TR><TD ALIGN="LEFT">teams: list[Team]</TD></TR><TR><TD ALIGN="LEFT">project_milestones: list[Milestone]</TD></TR><TR><TD ALIGN="LEFT">outputs, pptx_file, xlsx_file</TD></TR><TR><TD ALIGN="LEFT"><I>all_items()</I></TD></TR></TABLE>>];
+  TimelineSettings [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#6D8295"><TR><TD BGCOLOR="#EAF0F5"><B>TimelineSettings</B></TD></TR><TR><TD ALIGN="LEFT">division</TD></TR><TR><TD ALIGN="LEFT">show_task_dates = false</TD></TR></TABLE>>];
+  Team [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#6D8295"><TR><TD BGCOLOR="#EAF0F5"><B>Team</B></TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="LEFT">swimlane: Swimlane</TD></TR></TABLE>>];
+  Swimlane [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#6D8295"><TR><TD BGCOLOR="#EAF0F5"><B>Swimlane</B></TD></TR><TR><TD ALIGN="LEFT">name, color</TD></TR><TR><TD ALIGN="LEFT">tasks: list[Task]</TD></TR><TR><TD ALIGN="LEFT">milestones: list[Milestone]</TD></TR></TABLE>>];
+  TimelineItem [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B27A26"><TR><TD BGCOLOR="#F7E9CB"><B>TimelineItem (base class)</B></TD></TR><TR><TD ALIGN="LEFT">id, name, color</TD></TR><TR><TD ALIGN="LEFT">depends_on: list[str]</TD></TR></TABLE>>];
+  Task [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2C8A75"><TR><TD BGCOLOR="#DDF2EC"><B>Task</B></TD></TR><TR><TD ALIGN="LEFT">start_date, end_date</TD></TR><TR><TD ALIGN="LEFT">percent_complete: int = 0</TD></TR></TABLE>>];
+  Milestone [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2C8A75"><TR><TD BGCOLOR="#DDF2EC"><B>Milestone</B></TD></TR><TR><TD ALIGN="LEFT">date</TD></TR><TR><TD ALIGN="LEFT">shape = diamond</TD></TR></TABLE>>];
+
+  {rank=same; TimelineSettings; Team;}
+  {rank=same; Swimlane; TimelineItem;}
+  {rank=same; Task; Milestone;}
+  Project -> TimelineSettings [label="1 timeline setting", arrowhead=vee];
+  Project -> Team [label="1..* teams", arrowhead=diamond];
+  Team -> Swimlane [label="1 swimlane", arrowhead=diamond];
+  Swimlane -> Task [label="0..* tasks", arrowhead=diamond];
+  Swimlane -> Milestone [label="0..* team milestones", arrowhead=diamond];
+  Task -> TimelineItem [arrowhead=empty, label="inherits", constraint=false];
+  Milestone -> TimelineItem [arrowhead=empty, label="inherits", constraint=false];
+  note [shape=note, style="filled", fillcolor="#FFF8E8", color="#D9B66D", fontname="Arial", fontsize=10, label="Project also owns project-level milestones directly (listed on Project; no synthetic team).\nTask and Milestone dependencies are item-ID references and may cross teams.\nReferences are validated globally; they do not reschedule dates.\nClasses shown here are implemented in dpg/models.py."];
+  note -> Project [style=dashed, arrowhead=none, color="#B99B62"];
+}
