@@ -7,6 +7,7 @@ used when creating Stories, Bugs, and Subtasks.
 
 import json
 import math
+import os
 import random
 import time
 from collections import Counter, defaultdict
@@ -40,9 +41,37 @@ def largest_remainder_counts(total, percentages):
     return counts
 
 
+def jira_env_var_names(config):
+    """Return the (base_url, email, api_token) environment-variable names.
+
+    The NAMES are configurable via config "jira.env_vars" (names are not
+    secrets); defaults stay generic so the public repo works out of the box.
+    """
+    env_vars = config.get("jira", {}).get("env_vars", {})
+    return (
+        env_vars.get("base_url", "JIRA_BASE_URL"),
+        env_vars.get("email", "JIRA_EMAIL"),
+        env_vars.get("api_token", "JIRA_API_TOKEN"),
+    )
+
+
+def inject_jira_credentials(config):
+    """Jira site and credentials come ONLY from environment variables, so the
+    config file never contains a URL, email, or API token and stays safe to
+    commit. Missing values are NOT fatal here: the generator still builds the
+    Excel preview offline. They are required only when output.load_to_jira=true.
+    """
+    config.setdefault("jira", {})
+    base_var, email_var, token_var = jira_env_var_names(config)
+    config["jira"]["base_url"] = os.environ.get(base_var, "").strip()
+    config["jira"]["email"] = os.environ.get(email_var, "").strip()
+    config["jira"]["api_token"] = os.environ.get(token_var, "").strip()
+
+
 def load_config(path=CONFIG_FILE):
     with Path(path).open("r", encoding="utf-8") as file:
         config = json.load(file)
+    inject_jira_credentials(config)
     validate_config(config)
     return config
 
@@ -587,8 +616,19 @@ def main():
         workbook = export_excel(config, rows)
         print(f"Preview workbook: {workbook}")
     if config["output"]["load_to_jira"]:
-        if "your-site.atlassian.net" in config["jira"]["base_url"] or "PASTE_API_TOKEN" in config["jira"]["api_token"]:
-            raise ValueError("Update Jira URL, email, API token, and project key before enabling load_to_jira")
+        base_var, email_var, token_var = jira_env_var_names(config)
+        missing = [
+            name
+            for name, key in ((base_var, "base_url"), (email_var, "email"), (token_var, "api_token"))
+            if not config["jira"].get(key, "").strip()
+        ]
+        if missing:
+            raise ValueError(
+                "Missing required environment variable(s): " + ", ".join(missing)
+                + ". Set them before enabling output.load_to_jira; credentials never live in the config file."
+            )
+        if not str(config["jira"].get("project_key", "")).strip():
+            raise ValueError("Set jira.project_key in the config before enabling load_to_jira")
         mapping, failures = load_rows_to_jira(config, rows)
         print(f"Created in Jira: {len(mapping)}")
         print(f"Failures: {len(failures)}")

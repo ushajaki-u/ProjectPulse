@@ -5,9 +5,11 @@
   },
   "jira": {
     "project_key": "PF",
-    "base_url": "https://your-site.atlassian.net",
-    "email": "your-email@example.com",
-    "api_token": "PASTE_API_TOKEN_HERE",
+    "env_vars": {
+      "base_url": "JIRA_BASE_URL",
+      "email": "JIRA_EMAIL",
+      "api_token": "JIRA_API_TOKEN"
+    },
     "request_timeout_seconds": 60,
     "pause_between_requests_seconds": 0.15
   },

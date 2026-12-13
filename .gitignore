@@ -1,5 +1,7 @@
-# Real configs with credentials — NEVER commit these (only *.example.json is tracked)
-config.json
+# Credentials now live in environment variables, never in config files, so the
+# blanket `config.json` rule was removed. Only files that may still hold a secret
+# (legacy code) or a private project's real settings stay ignored explicitly;
+# every *.example.json template is tracked.
 code/project_intelligence/config.json
 synthetic_project_config.json
 code/synthetic_jira_generator/synthetic_project_config.json
