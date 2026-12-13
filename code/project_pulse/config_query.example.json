@@ -1,0 +1,31 @@
+{
+  "jira": {
+    "note": "Credentials are read ONLY from environment variables: JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN. To use different variable names, add an 'env_vars' object mapping base_url/email/api_token to your own variable names. Never put a real token in this file."
+  },
+  "scope": {
+    "confirm_before_query": true,
+    "project_key": "YOUR_PROJECT_KEY",
+    "labels": {
+      "enabled": true,
+      "values": ["your-label"]
+    },
+    "teams": {
+      "enabled": false,
+      "field": "Team",
+      "values": []
+    },
+    "components": {
+      "enabled": false,
+      "values": []
+    },
+    "additional_jql": ""
+  },
+  "query": {
+    "max_results": 100,
+    "max_depth": 4
+  },
+  "fields": ["summary", "status", "assignee", "components", "startdate", "duedate", "issuetype", "parent"],
+  "output": {
+    "snapshot_file": "output/data/jira_scope_snapshot.json"
+  }
+}
