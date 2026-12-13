@@ -1,0 +1,186 @@
+{
+  "project": {
+    "name": "SDD Research (SDDR) — Comparative Study",
+    "subtitle": "BMAD Method vs. OpenSpec vs. GitHub Spec Kit",
+    "start_date": "2026-12-14",
+    "end_date": "2027-03-26",
+    "outputs": [
+      "swimlane",
+      "gantt",
+      "excel_grouped_plan"
+    ],
+    "pptx_file": "sddr_swimlane.pptx",
+    "xlsx_file": "sddr_plan.xlsx",
+    "timeline": {
+      "division": "weekly",
+      "show_task_dates": true
+    },
+    "project_milestones": [
+      {
+        "id": "MS-FINAL",
+        "name": "Final Study Defense & Synthesis",
+        "date": "2027-03-26",
+        "color": "green",
+        "shape": "diamond",
+        "depends_on": [
+          "MS-3-4"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "name": "BMAD Method",
+        "epic_key": "SDDR-4",
+        "swimlane": {
+          "name": "BMAD Method Evaluation",
+          "color": "#E6FFFA",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-1-1",
+              "name": "Prof Review: BMAD Lit Review & Setup Demo",
+              "date": "2027-01-08",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-10"
+              ]
+            },
+            {
+              "id": "MS-1-2",
+              "name": "Prof Review: BMAD Project Pixie Results",
+              "date": "2027-01-15",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-11"
+              ]
+            },
+            {
+              "id": "MS-1-3",
+              "name": "Prof Review: BMAD Digital Search Assistant Results",
+              "date": "2027-01-22",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-12"
+              ]
+            },
+            {
+              "id": "MS-1-4",
+              "name": "Prof Review: BMAD Allergen Results & Wrap-Up",
+              "date": "2027-01-29",
+              "color": "amber",
+              "shape": "star",
+              "depends_on": [
+                "SDDR-13"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "OpenSpec",
+        "epic_key": "SDDR-5",
+        "swimlane": {
+          "name": "OpenSpec Evaluation",
+          "color": "#FEF3C7",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-2-1",
+              "name": "Prof Review: OpenSpec Lit Review & Setup Demo",
+              "date": "2027-02-05",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-14"
+              ]
+            },
+            {
+              "id": "MS-2-2",
+              "name": "Prof Review: OpenSpec Project Pixie Results",
+              "date": "2027-02-12",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-15"
+              ]
+            },
+            {
+              "id": "MS-2-3",
+              "name": "Prof Review: OpenSpec Digital Search Assistant Results",
+              "date": "2027-02-19",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-16"
+              ]
+            },
+            {
+              "id": "MS-2-4",
+              "name": "Prof Review: OpenSpec Allergen Results & Wrap-Up",
+              "date": "2027-02-26",
+              "color": "amber",
+              "shape": "star",
+              "depends_on": [
+                "SDDR-17"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "GitHub Spec Kit",
+        "epic_key": "SDDR-6",
+        "swimlane": {
+          "name": "GitHub Spec Kit Evaluation",
+          "color": "#EDE9FE",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-3-1",
+              "name": "Prof Review: Spec Kit Lit Review & Setup Demo",
+              "date": "2027-03-05",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-18"
+              ]
+            },
+            {
+              "id": "MS-3-2",
+              "name": "Prof Review: Spec Kit Project Pixie Results",
+              "date": "2027-03-12",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-19"
+              ]
+            },
+            {
+              "id": "MS-3-3",
+              "name": "Prof Review: Spec Kit Digital Search Assistant Results",
+              "date": "2027-03-19",
+              "color": "green",
+              "shape": "circle",
+              "depends_on": [
+                "SDDR-20"
+              ]
+            },
+            {
+              "id": "MS-3-4",
+              "name": "Prof Review: Spec Kit Allergen Results & Wrap-Up",
+              "date": "2027-03-26",
+              "color": "amber",
+              "shape": "star",
+              "depends_on": [
+                "SDDR-21"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
