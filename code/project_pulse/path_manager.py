@@ -1,8 +1,10 @@
-"""Centralized path management for Project Pulse ."""
+"""Centralized path management for Project Pulse."""
 
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+_WORKSPACE = os.environ.get("PROJECT_WORKSPACE_DIR")
+ROOT = Path(_WORKSPACE).resolve() if _WORKSPACE else Path(__file__).resolve().parent
 
 
 def resolve(value):

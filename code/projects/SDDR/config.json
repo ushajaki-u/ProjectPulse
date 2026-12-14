@@ -1,0 +1,240 @@
+{
+  "jira": {
+    "env_vars": {
+      "base_url": "UMICH_JIRA_BASE_URL",
+      "email": "UMICH_JIRA_EMAIL",
+      "api_token": "UMICH_JIRA_API_TOKEN"
+    },
+    "note": "Credentials are read from Windows environment variables named in env_vars (never stored here)."
+  },
+  "scope": {
+    "confirm_before_query": true,
+    "project_key": "SDDR",
+    "labels": {
+      "enabled": false,
+      "values": ["SDDR-Phase1"]
+    },
+    "teams": {
+      "enabled": false,
+      "field": "Team",
+      "values": []
+    },
+    "components": {
+      "enabled": false,
+      "values": []
+    },
+    "additional_jql": ""
+  },
+  "query": {
+    "max_results": 100,
+    "max_depth": 4
+  },
+  "fields": [
+    "summary",
+    "status",
+    "assignee",
+    "components",
+    "startdate",
+    "duedate",
+    "issuetype",
+    "parent",
+    "priority",
+    "timeoriginalestimate",
+    "issuelinks"
+  ],
+  "input": {
+    "snapshot_file": "output/data/jira_scope_snapshot.json",
+    "analysis_file": "output/data/project_analysis.json"
+  },
+  "project": {
+    "name": "SDD Research (SDDR) — Comparative Study",
+    "subtitle": "BMAD Method vs. OpenSpec vs. GitHub Spec Kit",
+    "delivery_date": "2027-05-26",
+    "start_date": "2026-01-01",
+    "end_date": "2027-05-26",
+    "outputs": [
+      "swimlane",
+      "gantt",
+      "excel_grouped_plan"
+    ],
+    "pptx_file": "sddr_swimlane.pptx",
+    "xlsx_file": "sddr_plan.xlsx",
+    "timeline": {
+      "division": "weekly",
+      "show_task_dates": true
+    },
+    "project_milestones": [
+      {
+        "id": "MS-FINAL",
+        "name": "Final Study Defense & Synthesis",
+        "date": "2027-03-26",
+        "color": "green",
+        "shape": "diamond",
+        "depends_on": [
+          "MS-3-4"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "name": "BMAD Method",
+        "epic_key": "SDDR-4",
+        "swimlane": {
+          "name": "BMAD Method Evaluation",
+          "color": "#E6FFFA",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-1-1",
+              "name": "Prof Review: BMAD Lit Review & Setup Demo",
+              "date": "2027-01-08",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-1-2",
+              "name": "Prof Review: BMAD Project Pixie Results",
+              "date": "2027-01-15",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-1-3",
+              "name": "Prof Review: BMAD Digital Search Assistant Results",
+              "date": "2027-01-22",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-1-4",
+              "name": "Prof Review: BMAD Allergen Results & Wrap-Up",
+              "date": "2027-01-29",
+              "color": "amber",
+              "shape": "star"
+            }
+          ]
+        }
+      },
+      {
+        "name": "OpenSpec",
+        "epic_key": "SDDR-5",
+        "swimlane": {
+          "name": "OpenSpec Evaluation",
+          "color": "#FEF3C7",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-2-1",
+              "name": "Prof Review: OpenSpec Lit Review & Setup Demo",
+              "date": "2027-02-05",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-2-2",
+              "name": "Prof Review: OpenSpec Project Pixie Results",
+              "date": "2027-02-12",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-2-3",
+              "name": "Prof Review: OpenSpec Digital Search Assistant Results",
+              "date": "2027-02-19",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-2-4",
+              "name": "Prof Review: OpenSpec Allergen Results & Wrap-Up",
+              "date": "2027-02-26",
+              "color": "amber",
+              "shape": "star"
+            }
+          ]
+        }
+      },
+      {
+        "name": "GitHub Spec Kit",
+        "epic_key": "SDDR-6",
+        "swimlane": {
+          "name": "GitHub Spec Kit Evaluation",
+          "color": "#EDE9FE",
+          "tasks": [],
+          "milestones": [
+            {
+              "id": "MS-3-1",
+              "name": "Prof Review: Spec Kit Lit Review & Setup Demo",
+              "date": "2027-03-05",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-3-2",
+              "name": "Prof Review: Spec Kit Project Pixie Results",
+              "date": "2027-03-12",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-3-3",
+              "name": "Prof Review: Spec Kit Digital Search Assistant Results",
+              "date": "2027-03-19",
+              "color": "green",
+              "shape": "circle"
+            },
+            {
+              "id": "MS-3-4",
+              "name": "Prof Review: Spec Kit Allergen Results & Wrap-Up",
+              "date": "2027-03-26",
+              "color": "amber",
+              "shape": "star"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "forecasting": {
+    "max_depth": 4,
+    "excluded_statuses": ["Done", "Deprecated"],
+    "orange_threshold_days": 7,
+    "red_threshold_days": 14,
+    "minimum_due_date_coverage_percent": 70
+  },
+  "epic_health_check": {
+    "enabled": true,
+    "blocked_statuses": ["Blocked"],
+    "backlog_statuses": ["Backlog"],
+    "backlog_release_warning_days": 14
+  },
+  "holiday_warnings": {
+    "enabled": true,
+    "warning_days": 45
+  },
+  "locations": {
+    "US": {
+      "name": "United States",
+      "holidays": [
+        {"name": "Thanksgiving Day", "date": "2026-11-26"},
+        {"name": "Day after Thanksgiving", "date": "2026-11-27"},
+        {"name": "Christmas Day", "date": "2026-12-25"}
+      ]
+    }
+  },
+  "team_locations": {},
+  "reporting_structure": {
+    "selected_level": 1,
+    "levels": {
+      "1": {"name": "Executive", "audience": "VP, SVP, C-suite", "maximum_slides": 2, "maximum_attention_items": 8},
+      "2": {"name": "Program Management", "audience": "Program manager managing multiple domains", "maximum_slides": 3, "maximum_attention_items": 8},
+      "3": {"name": "Domain Delivery", "audience": "Individual domain owner", "maximum_slides": 3, "maximum_attention_items": 8, "domain_filter": {"enabled": true, "field": "components", "value": "MLOps"}}
+    }
+  },
+  "output": {
+    "snapshot_file": "output/data/jira_scope_snapshot.json",
+    "analysis_file": "output/data/project_analysis.json",
+    "excel_file": "output/data/project_forecast_report.xlsx",
+    "pptx_file": "output/reports/project_forecast.pptx"
+  }
+}

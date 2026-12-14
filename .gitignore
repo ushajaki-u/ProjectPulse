@@ -10,6 +10,14 @@ code/project_intelligence/config.json
 jira_created_items*.json
 jira_failed_items*.json
 
+# Per-project workspaces (code/projects/<NAME>/): keep only the unified config.json.
+# main.py regenerates the per-stage configs and the output/ tree on every run.
+code/projects/*/config_query.json
+code/projects/*/config_analysis.json
+code/projects/*/config_reporting.json
+code/projects/*/config_dpg.json
+code/projects/*/output/
+
 # Python
 __pycache__/
 *.py[cod]
